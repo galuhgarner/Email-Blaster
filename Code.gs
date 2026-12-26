@@ -349,7 +349,7 @@ function pullAttachmentFiles() {
     'Proses Pull File selesai pada tab "' +
     sheet.getName() +
     '".\n\n' +
-    '• Berhasil dicocokkan: ' +
+    '• Dicocokkan: ' +
     matched +
     '\n' +
     '• Tidak ditemukan: ' +
@@ -422,6 +422,28 @@ function formatErrorStatus_(message) {
 }
 
 /**
+ * Memformat daftar nomor baris agar ringkas di dialog alert.
+ * Contoh: [2, 3, 4] -> "baris 2, 3, 4" (maksimal 10 baris ditampilkan).
+ *
+ * @param {number[]} rows
+ * @param {number=} maxShown
+ * @returns {string}
+ */
+function formatRowList_(rows, maxShown) {
+  var limit = maxShown || 10;
+  if (rows.length <= limit) {
+    return 'baris ' + rows.join(', ');
+  }
+  return (
+    'baris ' +
+    rows.slice(0, limit).join(', ') +
+    ', ... (+' +
+    (rows.length - limit) +
+    ' lainnya)'
+  );
+}
+
+/**
  * FR-05 & FR-06: Mengirim email beserta attachment fisik (blob asli tanpa rename
  * dan tanpa link Drive di body) untuk setiap baris berstatus kosong pada tab aktif.
  */
@@ -450,23 +472,90 @@ function sendEmails() {
   var data = sheet.getRange(2, 1, numRows, HEADERS.length).getValues();
 
   var candidateCount = 0;
+  var sentRows = [];
+  var notFoundRows = [];
+  var errorRows = [];
+  var missingNoRows = [];
+  var missingEmailRows = [];
+  var missingBothRows = [];
+
   for (var c = 0; c < numRows; c++) {
+    var rowNumCheck = c + 2;
     var cNo = String(data[c][COL.NO] === null || data[c][COL.NO] === undefined ? '' : data[c][COL.NO]).trim();
     var cEmail = String(data[c][COL.EMAIL] || '').trim();
     var cStatus = String(data[c][COL.STATUS] || '').trim();
+    var cStatusLower = cStatus.toLowerCase();
+
     if (cStatus === '' && cNo && cEmail) {
       candidateCount++;
+      continue;
+    }
+
+    if (cStatus !== '') {
+      if (cStatusLower === STATUS_SENT) {
+        sentRows.push(rowNumCheck);
+      } else if (cStatusLower === STATUS_NOT_FOUND) {
+        notFoundRows.push(rowNumCheck);
+      } else {
+        errorRows.push(rowNumCheck);
+      }
+      continue;
+    }
+
+    // Status kosong tetapi No. dan/atau Email belum lengkap
+    var hasAnyData =
+      cNo !== '' ||
+      cEmail !== '' ||
+      String(data[c][COL.NAMA_FILE] || '').trim() !== '' ||
+      String(data[c][COL.LINK] || '').trim() !== '' ||
+      String(data[c][COL.NAMA] || '').trim() !== '' ||
+      String(data[c][COL.SUBJECT] || '').trim() !== '' ||
+      String(data[c][COL.BODY] || '').trim() !== '';
+
+    if (!hasAnyData) {
+      continue;
+    }
+
+    if (!cNo && !cEmail) {
+      missingBothRows.push(rowNumCheck);
+    } else if (!cNo) {
+      missingNoRows.push(rowNumCheck);
+    } else {
+      missingEmailRows.push(rowNumCheck);
     }
   }
 
   if (candidateCount === 0) {
-    ui.alert(
-      'Tidak Ada Email untuk Dikirim',
-      'Tidak ditemukan baris dengan Status kosong yang memiliki No. dan Email pada tab "' +
-        sheet.getName() +
-        '".',
-      ui.ButtonSet.OK
-    );
+    var details = [];
+    if (sentRows.length > 0) {
+      details.push('• Sudah terkirim (sent): ' + formatRowList_(sentRows));
+    }
+    if (notFoundRows.length > 0) {
+      details.push('• File tidak ditemukan (attachment not found): ' + formatRowList_(notFoundRows));
+    }
+    if (errorRows.length > 0) {
+      details.push('• Status error / lainnya: ' + formatRowList_(errorRows));
+    }
+    if (missingBothRows.length > 0) {
+      details.push('• No. dan Email kosong: ' + formatRowList_(missingBothRows));
+    }
+    if (missingNoRows.length > 0) {
+      details.push('• No. kosong: ' + formatRowList_(missingNoRows));
+    }
+    if (missingEmailRows.length > 0) {
+      details.push('• Email kosong: ' + formatRowList_(missingEmailRows));
+    }
+
+    var noCandidateMsg =
+      'Tidak ada baris yang siap dikirim pada tab "' + sheet.getName() + '".';
+    if (details.length > 0) {
+      noCandidateMsg +=
+        '\n\nRincian baris:\n' +
+        details.join('\n') +
+        '\n\nPastikan No. dan Email terisi serta kosongkan kolom Status jika ingin mengirim ulang.';
+    }
+
+    ui.alert('Tidak Ada Email untuk Dikirim', noCandidateMsg, ui.ButtonSet.OK);
     return;
   }
 
