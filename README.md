@@ -4,6 +4,21 @@ Alat berbasis **Google Apps Script** dan **Google Spreadsheet** untuk mengirimka
 
 ---
 
+## Daftar Isi
+
+- [Latar Belakang & Solusi](#latar-belakang--solusi)
+- [Prinsip Repositori](#prinsip-repositori)
+- [Konsep & Alur Kerja (3 Komponen)](#konsep--alur-kerja-3-komponen)
+- [Fitur Utama](#fitur-utama)
+- [Struktur Folder & Kolom](#struktur-folder--kolom)
+  - [Struktur Folder Google Drive](#struktur-folder-google-drive)
+  - [Struktur Kolom Tab `Email Blaster`](#struktur-kolom-tab-email-blaster)
+- [Installasi](#installasi)
+- [Catatan & Batasan Teknis](#catatan--batasan-teknis)
+- [Struktur Repositori](#struktur-repositori)
+
+---
+
 ## Latar Belakang & Solusi
 
 **Masalah:**  
@@ -82,14 +97,14 @@ Repositori ini **tidak memiliki ketergantungan terhadap file, template, atau lin
 
 ---
 
-## Cara Membangun & Menjalankan (Mandiri)
+## Installasi
 
 1. Buat **1 folder kerja** di Google Drive.
 2. Di dalam folder tersebut, buat:
    - Subfolder bernama persis **`Lampiran`**.
    - File **Google Spreadsheet** baru (mis. `Email Blaster`).
 3. Buka Spreadsheet tersebut, lalu masuk ke **Extensions → Apps Script**.
-4. Salin source code Google Apps Script dari repositori ini ([`Code.gs`](./Code.gs)) ke editor Apps Script, lalu simpan (**Ctrl+S**).
+4. **Hapus seluruh kode bawaan** yang ada di editor Apps Script (fungsi kosong default `function myFunction() {}`), lalu salin seluruh source code dari [`Code.gs`](./Code.gs) ke editor tersebut dan simpan (**Ctrl+S**).
 5. Tutup dan muat ulang (refresh) Spreadsheet — menu **`Email Blaster`** akan muncul di bilah menu atas.
 6. Saat pertama kali menjalankan menu, berikan izin OAuth standar Google untuk Spreadsheet, Drive, dan Gmail.
 7. Gunakan alur harian:
