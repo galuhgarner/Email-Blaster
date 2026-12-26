@@ -1,0 +1,5 @@
+No.,Nama File,Link,Nama,Email,Subject,Body Email,Status
+1,,,Peserta Dummy 1,peserta1@example.com,Sertifikat Peserta Event Dummy - Peserta Dummy 1,"Halo Peserta Dummy 1, terlampir file sertifikat Anda sebagai attachment email. Terima kasih telah berpartisipasi!",
+2,,,Peserta Dummy 2,peserta2@example.com,Sertifikat Peserta Event Dummy - Peserta Dummy 2,"Halo Peserta Dummy 2, terlampir file sertifikat Anda sebagai attachment email. Terima kasih telah berpartisipasi!",
+3,,,Peserta Dummy 3,peserta3@example.com,Sertifikat Peserta Event Dummy - Peserta Dummy 3,"Halo Peserta Dummy 3, terlampir file sertifikat Anda sebagai attachment email. Terima kasih telah berpartisipasi!",
+4,,,Peserta Tanpa File,peserta4@example.com,Sertifikat Peserta Event Dummy - Peserta Tanpa File,"Halo Peserta Tanpa File, baris ini sengaja tidak punya file 4.pdf untuk menguji status attachment not found.",

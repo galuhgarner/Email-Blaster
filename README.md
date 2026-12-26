@@ -89,7 +89,7 @@ Repositori ini **tidak memiliki ketergantungan terhadap file, template, atau lin
    - Subfolder bernama persis **`Lampiran`**.
    - File **Google Spreadsheet** baru (mis. `Email Blaster`).
 3. Buka Spreadsheet tersebut, lalu masuk ke **Extensions → Apps Script**.
-4. Salin source code Google Apps Script dari repositori ini (`Code.gs` — *tahap implementasi berikutnya*) ke editor Apps Script, lalu simpan (**Ctrl+S**).
+4. Salin source code Google Apps Script dari repositori ini ([`Code.gs`](./Code.gs)) ke editor Apps Script, lalu simpan (**Ctrl+S**).
 5. Tutup dan muat ulang (refresh) Spreadsheet — menu **`Email Blaster`** akan muncul di bilah menu atas.
 6. Saat pertama kali menjalankan menu, berikan izin OAuth standar Google untuk Spreadsheet, Drive, dan Gmail.
 7. Gunakan alur harian:
@@ -115,4 +115,4 @@ Repositori ini **tidak memiliki ketergantungan terhadap file, template, atau lin
 
 - [`PRD.md`](./PRD.md) — Product Requirements Document (masalah, solusi, alur, dan cakupan MVP).
 - [`SRS.md`](./SRS.md) — Software Requirements Specification (kebutuhan fungsional, skema kolom, edge cases, dan rencana pengujian).
-- `Code.gs` — *(segera hadir)* Implementasi Google Apps Script sesuai `SRS.md`.
+- [`Code.gs`](./Code.gs) — Implementasi Google Apps Script sesuai [`SRS.md`](./SRS.md).
